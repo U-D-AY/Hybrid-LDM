@@ -1,0 +1,12 @@
+# Chest X-Ray generator app (Streamlit + trained diffusion model)
+torch>=2.0.0
+torchvision>=0.15.0
+diffusers>=0.25.0
+streamlit>=1.28.0
+pillow>=9.0.0
+numpy>=1.24.0
+matplotlib>=3.5.0
+
+# Optional: for quantum model (slower without GPU)
+pennylane>=0.32.0
+pennylane-lightning  # GPU-accelerated quantum simulation

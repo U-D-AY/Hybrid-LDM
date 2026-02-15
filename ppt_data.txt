@@ -1,0 +1,69 @@
+LITERATURE REVIEW
+-----------------
+• GANs and VAEs used for medical image synthesis; conditional GANs for text-to-image.
+• Diffusion models (DDPM, latent diffusion) now dominant for high-quality image generation.
+• Latent diffusion (Stable Diffusion–style) reduces compute by operating in VAE latent space.
+• Text conditioning via cross-attention or injected embeddings; we use a compact GRU text encoder.
+• Quantum ML: parameterized quantum circuits (PQCs) as neural layers; PennyLane for hybrid models.
+• MIMIC-CXR: large chest X-ray dataset with radiology reports used for text-conditioned training.
+
+EXISTING SYSTEM
+---------------
+• GAN-based chest X-ray generation: mode collapse, training instability.
+• VAE-only: blurry outputs, limited diversity.
+• Pure diffusion on pixel space: high compute and memory.
+• Most text-to-image systems target natural images, not radiology language.
+• Little work on quantum-enhanced diffusion for medical imaging with fair classical baseline comparison.
+
+PROPOSED SYSTEM DIAGRAMS
+------------------------
+• System overview: Image → VAE Encoder → Latent; Prompt → Text Encoder; Denoiser (conditioned on t, text) + Scheduler → VAE Decoder → Output image. (Use: images/system_overview.pdf)
+• VAE: Encoder (Conv, Down+Res ×3, μ/σ) and Decoder (Conv, Up+Res ×3 → image). (Use: images/vae_blocks.pdf)
+• Latent UNet: Enc → Down → Bottleneck → U-ViT → (t + text) → ResBlock (Classical or Quantum) → Up + Skip → Dec → Noise prediction. (Use: images/architecture.pdf)
+• Sample outputs: normal, pneumonia, effusion prompts. (Use: images/sample_normal.pdf, sample_pneumonia.pdf, sample_effusion.pdf)
+• Metrics: PSNR/SSIM bar chart by pathology (Classical vs Quantum). (Use: images/comparison_table.pdf)
+• Training: Epsilon, LPIPS, L1 loss curves over epochs. (Use: images/training_curves.pdf)
+
+SOFTWARE REQUIREMENTS
+---------------------
+• Python 3.8+
+• PyTorch, torchvision
+• diffusers (DDPMScheduler)
+• Streamlit (deployment UI)
+• matplotlib, numpy, Pillow
+• Optional: PennyLane, pennylane-lightning (quantum block)
+• Dataset: MIMIC-CXR (Hugging Face: itsanmolgupta/mimic-cxr-dataset)
+
+ANALYSIS AND DESIGN
+-------------------
+• VAE: 128×128 grayscale → 8-channel latent (16×16); pretrained then frozen.
+• Tokenizer: word-level, vocab 5000, max length 64; text encoder GRU 256-d.
+• Denoiser: U-Net in latent space; U-ViT at bottleneck; time + text embedding added to features.
+• Classical residual block: pool → MLP → spatial convs → α·residual + input.
+• Quantum residual block: pool → linear → PQC (RY + strongly entangling layers) → MLP → spatial convs → α·residual + input; same interface as classical for fair comparison.
+• Training: class-weighted MSE (epsilon) + optional LPIPS/L1; balanced sampling by pathology; DDPM 250 steps, linear β.
+
+ADVANTAGES
+----------
+• End-to-end text-conditioned chest X-ray generation from radiology-style prompts.
+• Quantum and classical denoisers with matched design for fair comparison.
+• Class-balanced training and stratified evaluation reduce bias toward majority pathologies.
+• Latent diffusion keeps training and inference tractable on single GPU.
+• Deployable Streamlit app: template prompts, classical/quantum choice, seed and steps control.
+• Quantum block achieves comparable PSNR/SSIM to classical; hybrid architecture ready for future quantum hardware.
+
+OVERCOMES FROM PREVIOUS PAPER / LIMITATIONS
+-------------------------------------------
+• Replaces GAN instability with stable diffusion training.
+• Addresses class imbalance via oversampling and class-weighted loss (previous work often ignores minority pathologies).
+• Provides structurally equivalent classical baseline (same residual pathway, no extra capacity) so quantum vs classical difference is interpretable.
+• Uses radiology text (MIMIC-CXR impressions/findings) instead of generic captions.
+• Fixes VAE KL weight and evaluation (LPIPS on correct tensor shape; stratified per-pathology metrics).
+• Single, reproducible pipeline from data to deployment (Streamlit) with exported checkpoint.
+
+CONCLUSION
+----------
+• We implemented a text-conditioned latent diffusion pipeline for chest X-ray synthesis and compared a classical U-Net denoiser with a quantum-enhanced variant using a PQC in a residual block.
+• Both models produce plausible synthetic X-rays from radiology text with comparable PSNR, SSIM, and LPIPS.
+• Class-balanced training and stratified evaluation support fair comparison across pathology groups.
+• The system is packaged with a Streamlit front end for interactive generation and is suitable for education, augmentation, and future quantum-hardware experiments.

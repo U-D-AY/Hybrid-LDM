@@ -1,0 +1,32 @@
+{
+  "IMG_RES": 128,
+  "BATCH_SIZE": 4,
+  "NUM_SAMPLES": 4000,
+  "LATENT_CH": 8,
+  "BASE_CH": 64,
+  "VAE_PRETRAIN_EPOCHS": 20,
+  "MAX_EPOCHS": 40,
+  "EVAL_EPOCHS": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "NUM_TRAIN_TIMESTEPS": 250,
+  "LEARNING_RATE": 0.0002,
+  "USE_UVIT": true,
+  "UVIT_EMBED_DIM": 256,
+  "UVIT_DEPTH": 2,
+  "UVIT_NUM_HEADS": 4,
+  "USE_QUANTUM": true,
+  "QUANT_N_QUBITS": 6,
+  "QUANT_N_LAYERS": 3,
+  "QUANT_HIDDEN": 512,
+  "CHECKPOINT_DIR": "checkpoints_fixed",
+  "NUM_WORKERS": 0,
+  "GRAD_CLIP_NORM": 1.0,
+  "SAMPLES_FOR_EVAL": 500,
+  "VAE_KL_WEIGHT": 0.1,
+  "BALANCE_STRATEGY": "oversample",
+  "USE_CLASS_WEIGHTS": true
+}

@@ -1,0 +1,99 @@
+================================================================================
+CHATGPT PROMPTS TO GENERATE PAPER FIGURES
+================================================================================
+Use each prompt in ChatGPT (with DALL·E or image generation). Save the generated
+image with the exact filename given, and place it in the "images" folder so the
+LaTeX paper finds it. Use PNG or PDF; if PNG, the paper uses .png (see below).
+
+--------------------------------------------------------------------------------
+PROMPT 1 — Figure 1: End-to-end pipeline
+--------------------------------------------------------------------------------
+Save as: system_overview.pdf (or system_overview.png)
+
+Create a clean, professional block diagram for an IEEE-style research paper. 
+Style: horizontal flowchart, vector-quality, white background, dark gray or black 
+arrows and text. Light blue or light gray rounded rectangles for each block. 
+No 3D effects or shadows.
+
+Blocks in order from left to right, connected by right-pointing arrows:
+1. "Image (128×128)"
+2. "VAE Encoder"
+3. "Latent z"
+4. "Denoiser (U-Net)" — this block also receives two inputs from above and below: 
+   draw a small label "Text Encoder" above with an arrow into the Denoiser, and 
+   "Prompt" below with an arrow into the Denoiser. So the main flow is 
+   Image → VAE Encoder → Latent z → Denoiser → Scheduler → VAE Decoder → Output.
+5. "Scheduler"
+6. "VAE Decoder"
+7. "Output"
+
+Label the arrow from Text Encoder to Denoiser as "time, text" or show a small 
+"t, c" near the Denoiser. Keep text readable at small size (suitable for a 
+single column in a paper). Aspect ratio: wide rectangle, about 3:1.
+
+--------------------------------------------------------------------------------
+PROMPT 2 — Figure 2: VAE encoder and decoder
+--------------------------------------------------------------------------------
+Save as: vae_blocks.pdf (or vae_blocks.png)
+
+Create a clean, professional block diagram for an IEEE-style research paper. 
+Style: vector-quality, white background, dark arrows and text. Two sections 
+side by side.
+
+LEFT SECTION — label "Encoder" above. Four horizontal blocks in a row, 
+connected by right-pointing arrows. Fill: light purple or lavender. Text in 
+dark gray or black.
+  Block 1: "Conv"
+  Block 2: "Down + Res"
+  Block 3: "Down + Res"
+  Block 4: "Down + Res"
+  Block 5: "μ, σ"  (mean and log-variance)
+
+RIGHT SECTION — label "Decoder" above. Four horizontal blocks in a row, 
+connected by right-pointing arrows. Fill: light green or mint. Text in dark 
+gray or black.
+  Block 1: "Conv"
+  Block 2: "Up + Res"
+  Block 3: "Up + Res"
+  Block 4: "Up + Res"
+  Block 5: "Image"
+
+No 3D or shadows. Rounded rectangles. Readable at single-column width. 
+Aspect ratio: wide, about 2.5:1.
+
+--------------------------------------------------------------------------------
+PROMPT 3 — Figure 3: Latent U-Net denoiser
+--------------------------------------------------------------------------------
+Save as: architecture.pdf (or architecture.png)
+
+Create a clean, professional block diagram for an IEEE-style research paper. 
+Style: horizontal flowchart, vector-quality, white background, dark gray or 
+black arrows and text. Light cyan or light blue rounded rectangles.
+
+Blocks in order from left to right, connected by right-pointing arrows:
+1. "Encoder"
+2. "Downsample"
+3. "Bottleneck"
+4. "U-ViT"
+5. "Time + Text"
+6. "Residual Block" with a subtitle or second line: "(Quantum / Classical)" 
+   — make it clear this block can be either Quantum or Classical.
+7. "Up + Skip"
+8. "Decoder"
+9. "Output"
+
+All blocks same style. No 3D or shadows. Text readable at small size. 
+Aspect ratio: wide rectangle, about 3:1.
+
+================================================================================
+AFTER GENERATING IN CHATGPT
+================================================================================
+1. Download each image (PNG or export as PDF if possible).
+2. Save into your project's "images" folder with these exact names:
+   - system_overview.pdf  (or system_overview.png)
+   - vae_blocks.pdf      (or vae_blocks.png)
+   - architecture.pdf   (or architecture.png)
+3. If you use PNG, ensure the LaTeX uses .png (the paper is set up to use 
+   images/system_overview.pdf etc.; if you save as .png, change the extension 
+   in paper.tex to .png for those three figures, or use the optional 
+   \IfFileExists to support both).

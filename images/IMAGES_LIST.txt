@@ -1,0 +1,10 @@
+Image filename          | Section              | Caption text
+------------------------|----------------------|------------------------------------------------------------------
+system_overview.pdf     | System Model         | Overall pipeline: VAE, text encoder, latent diffusion with UNet.
+architecture.pdf       | System Model         | Latent UNet denoiser with U-ViT and quantum/classical residual block.
+vae_blocks.pdf         | System Model         | VAE encoder-decoder and latent space.
+sample_normal.pdf      | Experimental Results  | Generated chest X-ray: no acute cardiopulmonary process.
+sample_pneumonia.pdf   | Experimental Results  | Generated chest X-ray: right lower lobe pneumonia.
+sample_effusion.pdf    | Experimental Results  | Generated chest X-ray: bilateral pleural effusion.
+comparison_table.pdf   | Experimental Results  | Classical vs quantum metrics (PSNR, SSIM) by pathology.
+training_curves.pdf    | Experimental Results  | Epsilon, LPIPS, and L1 loss over epochs for both models.
